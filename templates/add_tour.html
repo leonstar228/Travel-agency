@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Додати тур{% endblock %}
+{% block content %}
+<header class="page-header"><h1>Додати тур</h1></header>
+<form id="tour-form" class="panel tour-form" method="post">
+    <label>Назва туру
+        <input type="text" name="title" required maxlength="120" value="{{ values.title }}">
+    </label>
+    <label>Опис
+        <textarea name="description" rows="4" maxlength="1500">{{ values.description }}</textarea>
+    </label>
+    <label>Ціна, грн
+        <input type="number" name="price" min="0.01" step="0.01" required value="{{ values.price }}">
+    </label>
+    <label>Назва файлу фото
+        <input type="text" name="image" list="photo-files" placeholder="carpathians.jpg"
+               aria-describedby="image-help" value="{{ values.image }}">
+    </label>
+    <datalist id="photo-files">
+        {% for filename, caption in photos %}<option value="{{ filename }}">{{ caption }}</option>{% endfor %}
+    </datalist>
+    <p class="hint" id="image-help">Необов’язково. Виберіть фото зі списку або вкажіть назву файлу з папки static/images.</p>
+    <p id="form-error" class="error" role="alert"{% if not error %} hidden{% endif %}>{{ error }}</p>
+    <button class="button" type="submit">Зберегти тур</button>
+</form>
+{% endblock %}

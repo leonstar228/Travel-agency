@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Головна{% endblock %}
+{% block content %}
+<section class="hero">
+    <img src="{{ url_for('static', filename='images/carpathians.jpg') }}"
+         alt="Ранкове світло над зеленими хребтами Карпат">
+    <div class="hero-copy">
+        <p class="eyebrow">Туристична агенція «Обрій»</p>
+        <h1>Куди вирушимо?</h1>
+        <p>Від гірських стежок до морських бухт. Підберіть подорож за напрямком і бюджетом.</p>
+        <a class="button" href="{{ url_for('tours') }}">Переглянути тури</a>
+    </div>
+</section>
+<section class="home-intro">
+    <h2>Знайдіть свій маршрут</h2>
+    <p>«Обрій» пропонує мандрівки Україною та Європою. У каталозі можна порівняти ціни,
+        а в галереї — роздивитися краєвиди кожного напрямку.</p>
+    <a class="text-link" href="{{ url_for('gallery') }}">Дивитися галерею</a>
+</section>
+{% endblock %}

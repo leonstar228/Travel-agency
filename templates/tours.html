@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Тури{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1>Тури</h1>
+    <p>Знайдіть подорож за назвою та ціною.</p>
+</header>
+{% if tours %}
+<div class="filters panel">
+    <label>Пошук за назвою
+        <input id="tour-search" type="text" placeholder="Наприклад, Карпати">
+    </label>
+    <label>Максимальна ціна, грн
+        <input id="price-filter" type="number" min="0" step="0.01" placeholder="Будь-яка ціна">
+    </label>
+</div>
+<div class="card-grid">
+    {% for tour in tours %}
+    <article class="tour-card" data-title="{{ tour['title'] }}" data-price="{{ tour['price'] }}">
+        {% if tour['image'] %}
+        <img src="{{ url_for('static', filename='images/' + tour['image']) }}"
+             alt="Фото туру «{{ tour['title'] }}»" loading="lazy">
+        {% endif %}
+        <div class="card-copy">
+            <h2>{{ tour['title'] }}</h2>
+            <p>{{ tour['description'] or '' }}</p>
+            <p class="price">{{ '{:,.2f}'.format(tour['price']).replace(',', ' ').replace('.', ',') }} грн</p>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+<p id="no-matches" class="panel" role="status" hidden>Нічого не знайдено</p>
+{% else %}
+<div class="panel">
+    <p>Турів поки немає</p>
+    <a class="button" href="{{ url_for('add_tour') }}">Додати тур</a>
+</div>
+{% endif %}
+{% endblock %}

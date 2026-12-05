@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Галерея{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1>Галерея</h1>
+    <p>Виберіть фото, щоб роздивитися краєвид.</p>
+</header>
+<div class="card-grid gallery-grid">
+    {% for filename, caption in photos %}
+    <figure>
+        <a class="gallery-photo" href="{{ url_for('static', filename='images/' + filename) }}">
+            <img src="{{ url_for('static', filename='images/' + filename) }}" alt="{{ caption }}"
+                 loading="lazy">
+        </a>
+        <figcaption>{{ caption }}</figcaption>
+    </figure>
+    {% endfor %}
+</div>
+<dialog id="lightbox" aria-label="Збільшене фото">
+    <button type="button" aria-label="Закрити фото">×</button>
+    <img alt="">
+</dialog>
+{% endblock %}
